@@ -1,25 +1,24 @@
 # Architecture Decisions
 
-This file records significant architectural decisions.
+No architectural decisions are recorded for the template itself. Add an ADR when a decision affects structure, technology, security, cost, compatibility, operations or another hard-to-reverse concern.
 
-Each entry must include:
-- Context
-- Decision
-- Rationale
-- Consequences
+Use this format:
 
----
+```markdown
+## ADR-001 - [Decision name]
 
-## ADR-001 – Example
+**Date:** YYYY-MM-DD
+**Status:** Proposed | Accepted | Deprecated | Superseded by ADR-XXX
 
-Context:
-TBD
+### Context
+What situation and constraints led to the decision?
 
-Decision:
-TBD
+### Decision
+What will be done?
 
-Rationale:
-TBD
+### Rationale
+Why this option over the alternatives?
 
-Consequences:
-TBD
+### Consequences
+What are the benefits, costs, risks and limitations?
+```

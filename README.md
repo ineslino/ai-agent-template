@@ -1,148 +1,88 @@
-# Codex Project Template
+# AI-Assisted Project Template
 
-A documentation-first template for AI-assisted software development that guarantees continuity across sessions and AI providers.
+A documentation-first template for software projects developed with AI assistance. It provides a portable working method, explicit sources of truth and enough continuity for a project to be resumed after a long gap.
 
 ## Purpose
 
-This template ensures that projects can be resumed seamlessly by:
-- Any AI provider (Claude, GPT, Gemini, etc.)
-- Any human contributor
-- After any amount of time
+The template helps a project remain understandable to:
 
-**Core principle:** The repository is the single source of truth. Never rely on chat memory.
+- different AI providers;
+- new contributors;
+- the same team after a long interruption.
 
----
+The repository is the source of truth for the project. Conversation history may provide context, but it is not a substitute for the files in this repository.
 
-## Quick Start
+## Quick start
 
-### For AI Agents Starting a Session
+### For an agent starting a session
 
-1. **Read AGENTS.md** – Behavior and reasoning rules
-2. **Read AI_INSTRUCTIONS.md** – Session protocol and continuity rules
-3. **Read your provider-specific file** (CLAUDE.md, .cursorrules, or .github/copilot-instructions.md)
-4. Follow the session start protocol
-5. Reconstruct context from documentation
-6. Surface any gaps before proceeding
+1. Read `AGENTS.md`.
+2. Read `AI_INSTRUCTIONS.md`.
+3. Read `docs/project_context.md`, `docs/progress.md` and `session_summary.md`.
+4. Read the relevant specifications, decisions, setup, contracts, examples, configuration and tests.
+5. Read a provider-specific wrapper only when one is present and applicable.
+6. Surface material gaps before changing code or configuration.
 
-### For Humans Bootstrapping a New Project
+### For a project bootstrap
 
-1. Copy this template
-2. Replace `docs/project_context.md` with your actual project description
-3. Define initial scope in `docs/feature_specs/`
-4. Start working, keeping documentation in sync
+1. Copy this template.
+2. Replace `docs/project_context.md` with the real project context.
+3. Replace `docs/setup.md` with actual prerequisites and commands.
+4. Initialise `docs/progress.md` and `session_summary.md` with the current state.
+5. Create `docs/feature_specs/prd.md` or a dated feature specification only when the scope needs one.
+6. Review the universal instructions and remove unused provider wrappers if they are not part of the project workflow.
 
----
+## File structure
 
-## File Structure
+See [docs/documentation_structure.md](docs/documentation_structure.md) for the responsibilities of each file and [docs/file_creation_guide.md](docs/file_creation_guide.md) for creation rules.
 
-For detailed descriptions of each file, see [docs/documentation_structure.md](docs/documentation_structure.md).
-For guidance on when to create files, see [docs/file_creation_guide.md](docs/file_creation_guide.md).
-
-```
+```text
 .
-├── AGENTS.md                  # Agent behavior rules (HIGHEST PRIORITY)
-├── AI_INSTRUCTIONS.md         # Session protocol (universal)
-├── session_summary.md         # Last session snapshot
-├── CLAUDE.md                  # Claude Code-specific additions
-├── .cursorrules               # Cursor-specific additions
+├── AGENTS.md                         # Agent behavior, reasoning and execution limits
+├── AI_INSTRUCTIONS.md                # Session protocol and continuity
+├── session_summary.md                 # Most recent session snapshot
+├── CLAUDE.md                         # Optional Claude-specific wrapper
+├── .cursorrules                      # Optional Cursor-specific wrapper
 ├── .github/
-│   └── copilot-instructions.md # GitHub Copilot-specific additions
-├── docs/
-│   ├── project_context.md     # What the project is
-│   ├── progress.md            # Current execution state
-│   ├── architecture_decisions.md  # Technical decisions
-│   ├── authority.md           # Precedence rules
-│   ├── documentation_structure.md # This structure
-│   ├── file_creation_guide.md # When to create files
-│   ├── future_notes.md        # Non-binding ideas
-│   ├── setup.md               # Environment setup
-│   └── feature_specs/         # Detailed specifications (create when needed)
+│   └── copilot-instructions.md       # Optional GitHub Copilot-specific wrapper
+└── docs/
+    ├── project_context.md            # Stable project scope and reality
+    ├── progress.md                   # Current execution state
+    ├── architecture_decisions.md    # Significant technical decisions
+    ├── authority.md                  # Documentation precedence
+    ├── documentation_structure.md   # Documentation map
+    ├── file_creation_guide.md        # When and where to create files
+    ├── future_notes.md               # Non-binding ideas
+    ├── setup.md                      # Setup, execution and troubleshooting
+    └── feature_specs/                 # Requirements and acceptance criteria
 ```
 
----
+## Documentation precedence
 
-## Documentation Precedence
+Within the repository, use this order for interpretation. The complete rules are in [docs/authority.md](docs/authority.md):
 
-When documentation conflicts, follow this order (see [docs/authority.md](docs/authority.md) for complete rules):
+1. `AGENTS.md` for agent behavior and execution limits.
+2. `AI_INSTRUCTIONS.md` for session protocol.
+3. Provider-specific wrappers for provider integration only.
+4. Approved feature specifications for scope and acceptance criteria.
+5. `docs/project_context.md` for stable project reality and scope.
+6. `docs/architecture_decisions.md` for historical technical decisions.
+7. `docs/progress.md` and `session_summary.md` for execution state.
+8. Other documentation for supplementary information.
 
-1. **AGENTS.md** – behavior and reasoning rules (universal)
-2. **AI_INSTRUCTIONS.md** – session protocol and continuity (universal)
-3. **Provider-specific files** – CLAUDE.md, .cursorrules, .github/copilot-instructions.md (thin wrappers)
-4. **Feature specs** – requirements and acceptance criteria
-5. **project_context.md** – what exists and why
-6. **architecture_decisions.md** – technical decision history
-7. **progress.md + session_summary.md** – execution state
-8. All other documentation
+Executable code, configuration and tests are evidence of observed behavior. If they conflict with documentation, report the mismatch and update the document that owns the information before claiming completion.
 
----
+## Core principles
 
-## Core Rules
+- Read relevant documentation before acting.
+- Make assumptions, risks, scope and rollback explicit.
+- Prefer the smallest reversible change that satisfies the requirements.
+- Keep universal instructions portable and provider-specific files narrow.
+- Validate the real changed behavior, not only a build or a static check.
+- Never expose credentials, tokens, personal data or machine-specific paths.
 
-### Documentation-First
-- Read all relevant *.md files before acting
-- Treat documentation as authoritative
-- Update docs when changing code
+## Template boundaries
 
-### Traceability
-- Every code change requires documentation update
-- Record architectural decisions
-- Track progress and session state
+This repository intentionally contains no application source, dependency manifest, runtime or universal test command. Template validation is therefore structural and documentary; a derived project must replace placeholders and define its own runtime validation.
 
-### No Silent Assumptions
-- If documentation is unclear, stop and propose updates
-- Make assumptions explicit
-- Wait for confirmation before proceeding
-
-### Provider-Agnostic
-- No provider-specific features in outputs
-- Works across Claude, GPT, Gemini, etc.
-- Generic, well-documented implementation
-
----
-
-## Session End Checklist
-
-Before ending any session, update:
-
-- [ ] `docs/progress.md` – current focus, completed, next actions
-- [ ] `session_summary.md` – decisions, files changed, resume steps
-- [ ] `docs/project_context.md` – if scope or architecture changed
-- [ ] `docs/architecture_decisions.md` – if architectural choices were made
-
----
-
-## Success Criteria
-
-If this project were handed to a different AI provider or resumed after 6 months, it should be possible to continue seamlessly using only the repository and its Markdown files.
-
----
-
-## Anti-Patterns
-
-❌ Implementing features without updating `progress.md`
-❌ Making architectural decisions without recording in `architecture_decisions.md`
-❌ Assuming context from previous chat messages
-❌ Leaving `session_summary.md` stale after work
-❌ Proceeding with ambiguous requirements
-❌ Using provider-specific features that break portability
-
----
-
-## Template vs Project
-
-This is a **template**. When starting a real project:
-
-1. Keep AGENTS.md and AI_INSTRUCTIONS.md as-is (or adapt minimally)
-2. Keep provider-specific files (CLAUDE.md, .cursorrules, .github/copilot-instructions.md) as-is
-3. Replace `docs/project_context.md` with real project description
-4. Populate `docs/progress.md` with actual work items
-5. Create `docs/feature_specs/` for detailed requirements
-6. Update `session_summary.md` after each session
-
-The template provides structure, not content.
-
----
-
-## License
-
-This template is provided as-is for structuring AI-assisted software projects.
+The template provides guardrails, not business requirements or a predefined architecture.

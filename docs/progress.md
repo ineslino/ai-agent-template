@@ -1,23 +1,26 @@
 # Progress
 
 ## Current focus
-- Template is complete and production-ready
 
-## Recently completed (last 3–5)
-- Added "Features" section to PRD template for multi-feature tracking
-- Added workflow guidance for updating prd.md with new features
-- Clarified PRD structure: prd.md for single-product, dated specs for multi-feature
-- Added Section 16 to AGENTS.md: Verification and Accuracy Discipline
-- Created docs/file_creation_guide.md (comprehensive when-to-create guide)
+- Universal instructions and documentation are aligned with the current generic agent workflow and structurally validated.
+
+## Recently completed
+
+- Replaced the project agent instructions with a portable PT-PT baseline.
+- Removed private paths, personal context and organization-specific guidance from the reusable files.
+- Reduced `CLAUDE.md` to a provider-specific wrapper.
+- Corrected documentation precedence, ownership and bootstrap guidance.
+- Passed reference, structure, local-link, diff and disposable-copy checks.
 
 ## In progress
-- None (template is fully functional)
+
+- None.
 
 ## Blocked
-- None
+
+- None known.
 
 ## Next actions
-- Test template with real project bootstrap to validate usability
-- Consider adding more provider-specific files (.junie/guidelines.md for JetBrains)
-- Optionally create example filled feature spec
-- Consider CONTRIBUTING.md if template will have external contributors
+
+- Validate the template with a real derived project when a representative project is available.
+- Add provider wrappers only when a project explicitly needs them.

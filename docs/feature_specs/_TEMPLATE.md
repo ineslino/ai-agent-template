@@ -46,10 +46,10 @@ How will we measure success? What metrics matter?
 
 ---
 
-## User Stories / Use Cases
+## Actors / Use Cases
 
 ### Primary Use Case
-**As a** [user type]
+**As a** [actor or stakeholder]
 **I want to** [action]
 **So that** [benefit]
 
@@ -173,8 +173,8 @@ What endpoints, functions, or interfaces will be exposed?
    **Handling:** Fallback or error message
 
 ### Error States
-- Error 1: User-facing message and recovery path
-- Error 2: User-facing message and recovery path
+- Error 1: Message and recovery path
+- Error 2: Message and recovery path
 
 ---
 
@@ -214,7 +214,7 @@ What endpoints, functions, or interfaces will be exposed?
 ## References
 
 - Link to related design docs
-- Link to relevant research or user feedback
+- Link to relevant research or stakeholder feedback
 - Link to prototypes or mockups
 - Link to related tickets or issues
 

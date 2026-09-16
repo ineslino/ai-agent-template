@@ -41,10 +41,10 @@ Before generating code:
 This is a **template repository**.
 
 When using this template for a real project:
-1. Keep AGENTS.md and AI_INSTRUCTIONS.md as-is (or adapt minimally)
+1. Keep AGENTS.md and AI_INSTRUCTIONS.md as the baseline, adapting only explicit project constraints
 2. Replace `docs/project_context.md` with actual project description
 3. Populate `docs/progress.md` with real work items
-4. Create `docs/feature_specs/` for detailed requirements
+4. Create or use `docs/feature_specs/` only when requirements need a durable specification
 5. Update `session_summary.md` after each work session
 
 ---

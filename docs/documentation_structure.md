@@ -1,35 +1,46 @@
 # Documentation Structure
 
-Use this structure consistently.
+This map describes the default structure of the template. A derived project may add files when they have a distinct, justified responsibility.
 
-**See also:**
-- [authority.md](authority.md) - Precedence rules when files conflict
-- [file_creation_guide.md](file_creation_guide.md) - When to create each file type
-- [README.md](../README.md) - Quick reference overview
+See also:
+
+- [authority.md](authority.md) for precedence when sources conflict;
+- [file_creation_guide.md](file_creation_guide.md) for creation rules;
+- [README.md](../README.md) for bootstrap instructions.
 
 ## Root-level files
 
-### Universal (all AI providers)
-- **AGENTS.md** – Agent behavior and reasoning rules (highest priority)
-- **AI_INSTRUCTIONS.md** – Session protocol and continuity rules (universal)
-- **session_summary.md** – Last session snapshot for immediate resumption
+### Universal
 
-### Provider-specific (thin wrappers)
-- **CLAUDE.md** – Claude Code-specific additions
-- **.cursorrules** – Cursor-specific additions
-- **.github/copilot-instructions.md** – GitHub Copilot-specific additions
+- `README.md`: purpose, quick start and structure.
+- `AGENTS.md`: agent behavior, reasoning, safety and execution limits.
+- `AI_INSTRUCTIONS.md`: session protocol and continuity.
+- `session_summary.md`: most recent session snapshot.
 
-## docs/ directory
-- **project_context.md** – What the project is (scope, architecture, status)
-- **architecture_decisions.md** – Significant technical decisions and rationale
-- **progress.md** – Current execution state (focus, completed, blocked, next)
-- **authority.md** – Precedence rules when documentation conflicts
-- **documentation_structure.md** – This file (meta-documentation)
-- **file_creation_guide.md** – When to create each file type
-- **future_notes.md** – Non-binding ideas and hypotheses
-- **setup.md** – Environment setup and local development instructions
-- **feature_specs/** – Detailed feature specifications and PRDs
-  - **README.md** – Guidelines for creating and managing feature specs
-  - **_TEMPLATE.md** – Template for new feature specifications
-  - **prd.md** – Main project PRD (for single-product projects, create from _TEMPLATE.md)
-  - **YYYY-MM-DD-feature-name.md** – Individual feature specs (for multi-feature projects)
+### Optional provider wrappers
+
+- `CLAUDE.md`: Claude-specific integration.
+- `.cursorrules`: Cursor-specific integration.
+- `.github/copilot-instructions.md`: GitHub Copilot-specific integration.
+
+Provider wrappers must remain thin and defer to the universal files.
+
+## `docs/` directory
+
+- `project_context.md`: project purpose, scope and stable reality.
+- `progress.md`: current focus, completed work, blockers and next actions.
+- `architecture_decisions.md`: significant technical decisions and rationale.
+- `authority.md`: documentation precedence and governance.
+- `documentation_structure.md`: this map.
+- `file_creation_guide.md`: when and where to create files.
+- `setup.md`: prerequisites, installation, execution, tests and troubleshooting.
+- `future_notes.md`: non-binding ideas and hypotheses.
+- `feature_specs/`: requirements and acceptance criteria when needed.
+  - `README.md`: feature-specification guidance.
+  - `_TEMPLATE.md`: starting structure for a specification.
+  - `prd.md`: living product requirements document when applicable.
+  - `YYYY-MM-DD-feature-name.md`: independent feature specification when applicable.
+
+## Ownership rule
+
+Each document should own one category of information. Update the existing owner before creating a new file, and keep the map and cross-references aligned when the structure changes.

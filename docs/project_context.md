@@ -1,130 +1,69 @@
-# Project Context – Codex Project Template
+# Project Context: AI-Assisted Project Template
 
 ## 1. Purpose
 
-This repository is a **project template** designed to standardize how projects are structured,
-documented, and executed when using Codex as an active engineering assistant.
+This repository is a reusable template for software projects developed with AI assistance. It standardises how agents reason, how work is documented and how context is reconstructed across sessions and providers.
 
-It provides:
-- Clear separation between agent behavior and project-specific context
-- Predictable repository and documentation structure
-- Guardrails to prevent scope drift, over-engineering, and documentation noise
-- Persistent continuity across Codex sessions
+The template provides portable behavior rules, a session protocol, a documentation structure and guardrails against scope drift, unverified claims and unnecessary complexity.
 
-This template is intended to be **copied and adapted** for concrete projects.
+## 2. Scope
 
----
+This template defines:
 
-## 2. What This Template Is (and Is Not)
+- how work is organised;
+- how an agent communicates and makes decisions;
+- where project context, requirements, decisions and execution state belong;
+- how changes are validated and handed over.
 
-This template:
-- Defines *how work is organized*
-- Defines *how Codex should behave*
-- Defines *where information should live*
-- Defines *how continuity is maintained*
+It does not define application code, business requirements, a technology stack, a runtime architecture or a deployment model. Those decisions belong to the derived project.
 
-This template does **not**:
-- Define business requirements
-- Define domain-specific logic
-- Define technical architecture for a specific system
-- Imply any implemented functionality
+## 3. Sources of truth
 
-Concrete project details must be documented after bootstrapping.
+[docs/authority.md](authority.md) defines precedence within the repository. In particular:
 
----
+1. `AGENTS.md` owns agent behavior and execution limits.
+2. `AI_INSTRUCTIONS.md` owns the session workflow.
+3. This file owns the template's purpose, scope and boundaries.
+4. Project-specific requirements, code, configuration and tests are defined after bootstrap.
 
-## 3. Sources of Truth (Template Level)
+Do not infer project-specific decisions from this template.
 
-When using this template, trust information in the following order:
+## 4. Documentation model
 
-1. **AGENTS.md** – agent behavior and reasoning rules
-2. **docs/project_context.md** (this file) – template intent and usage
-3. **docs/documentation_structure.md** – documentation placement rules
-4. **docs/agent_persistence.md** – session continuity rules
+- `AGENTS.md`: behavior, reasoning, safety and validation rules.
+- `AI_INSTRUCTIONS.md`: session start, execution and session end protocol.
+- `README.md`: template purpose, quick start and structure.
+- `docs/project_context.md`: stable description of the derived project.
+- `docs/feature_specs/`: requirements, scope and acceptance criteria.
+- `docs/architecture_decisions.md`: significant technical decisions and consequences.
+- `docs/progress.md`: current focus, completed work, blockers and next actions.
+- `session_summary.md`: most recent work summary and resume steps.
+- `docs/setup.md`: prerequisites, installation, execution, tests and troubleshooting.
+- `docs/future_notes.md`: ideas that are not committed scope.
 
-Project-specific sources of truth must be defined in the derived project.
+Each document should own one responsibility. Update an existing owner before creating another document.
 
----
+## 5. Bootstrap workflow
 
-## 4. Repository Structure Philosophy
+When using this template for a real project:
 
-The template enforces:
-- Simple, conventional repository layouts
-- Minimal but explicit documentation
-- Separation of concerns between:
-  - Behavior rules
-  - Project context
-  - Active work
-  - Historical decisions
-  - Future ideas
+1. review and adapt `AGENTS.md` only for explicit project constraints;
+2. replace this file with project-specific context;
+3. replace `docs/setup.md` with real setup and validation commands;
+4. initialise `docs/progress.md` and `session_summary.md`;
+5. define requirements in `docs/feature_specs/` when the scope warrants it;
+6. keep code, configuration, tests and documentation aligned.
 
-Actual folder structures must follow **established best practices**
-based on the project type (application, API, infrastructure, library, etc.).
+## 6. Non-goals
 
-If a project does not clearly match a known category, this must be decided explicitly.
+The template does not:
 
----
+- enforce a particular language, framework, cloud or deployment model;
+- replace engineering judgment or project governance;
+- require a feature specification for trivial changes;
+- auto-generate documentation without material value;
+- provide answers for decisions that belong to a derived project.
 
-## 5. Documentation Model
+## 7. Scope boundary
 
-The template defines the following documentation roles:
-
-- **AGENTS.md**  
-  Agent behavior, reasoning rules, stop conditions
-
-- **project_context.md**  
-  Stable description of what the project *is*
-
-- **feature_specs/**  
-  PRDs, scoped feature descriptions, and delivery plans
-
-- **progress.md**  
-  Current execution state
-
-- **session_summary.md**  
-  Per-session continuity
-
-- **architecture_decisions.md**  
-  Irreversible or high-impact technical decisions
-
-- **future_notes.md**  
-  Ideas without commitment
-
-Documentation must only be created when it adds material value.
-
----
-
-## 6. Expected Usage Pattern
-
-When bootstrapping a new project from this template:
-
-1. Review and adjust `AGENTS.md` only if necessary
-2. Replace this file (`project_context.md`) with project-specific context
-3. Define initial scope in `feature_specs/`
-4. Track execution in `progress.md`
-5. Maintain continuity via `session_summary.md`
-
-This file should be **rewritten or replaced** once the real project context exists.
-
----
-
-## 7. Non-Goals
-
-This template explicitly avoids:
-- Enforcing rigid process frameworks
-- Auto-generating documentation
-- Encoding language- or framework-specific structures
-- Acting as a substitute for engineering judgment
-
-The goal is discipline, not rigidity.
-
----
-
-## 8. Template Scope Boundaries
-
-Anything not explicitly defined by this template:
-- Must be decided per project
-- Must be documented in project-level context
-- Must not be inferred by Codex
-
-The template provides guardrails, not answers.
+Anything not defined by this template must be decided explicitly in the derived project and recorded in the document that owns it. The template provides guardrails, not project-specific answers.

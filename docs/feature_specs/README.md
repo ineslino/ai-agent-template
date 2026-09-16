@@ -1,103 +1,53 @@
-# Feature Specifications Directory
+# Feature Specifications
 
-This directory contains Product Requirement Documents (PRDs) and detailed feature specifications.
+This directory contains product requirement documents and detailed feature specifications.
 
 ## Purpose
 
-Each feature spec should answer:
-- **What** are we building?
-- **Why** are we building it?
-- **Who** is it for?
-- **How** will we know it's successful?
+A specification should make the intended change reviewable by describing:
 
-## When to Create a Feature Spec
+- what is being built;
+- why it matters;
+- which actors or stakeholders are affected;
+- how success will be measured;
+- how the result will be accepted.
 
-Create a feature spec when:
-- Implementing a non-trivial feature
-- Work requires multiple sessions or files
-- Requirements need clarification or alignment
-- Decision rationale should be preserved
+## When to create one
 
-**Do not create specs for:**
-- Bug fixes (use issue tracker or commit messages)
-- Simple one-line changes
-- Experimental or exploratory work
+Create a specification when the work is non-trivial, spans multiple files or sessions, needs clarification or has decisions that should survive the implementation session.
 
-## File Naming Convention
+Do not create one for a trivial change, a small bug fix or an experiment unless the project explicitly requires it.
 
-### For single-product/MVP projects (recommended starting point)
-Use **`prd.md`** as your main Product Requirements Document:
+## Naming and choice
+
+For a single product or MVP, use `prd.md` as the living requirements document:
+
 ```bash
 cp _TEMPLATE.md prd.md
 ```
 
-This is the **primary PRD** for the overall project. Update it as requirements evolve.
+For independent features in a multi-feature project, use:
 
-### For multi-feature projects
-Create separate feature specs with date prefixes:
-```
+```text
 YYYY-MM-DD-feature-name.md
 ```
 
-Examples:
-- `2026-02-10-user-authentication.md`
-- `2026-03-15-api-rate-limiting.md`
-- `2026-04-20-dashboard-redesign.md`
+Use `prd.md` when one document can own the product scope. Use dated specifications when features need independent lifecycles, acceptance criteria or review history.
 
-Date prefix ensures chronological ordering and provides context for when requirements were defined.
+## Updating `prd.md`
 
-### Decision guide
-- **Use prd.md when:** Building a single product, MVP, or unified system
-- **Use dated specs when:** Managing multiple independent features or a roadmap with discrete deliverables
+When adding a feature:
 
-## Template Structure
+1. add it to `Features` with status and priority;
+2. update the functional requirements;
+3. update the implementation and testing plan;
+4. update milestones when dates matter;
+5. add a change-log entry.
 
-Copy `_TEMPLATE.md` and rename it based on your needs (see naming convention above).
+Keep status factual: `Planned`, `In Progress`, `Completed` or `Deprecated`.
 
----
+## Relationship to implementation
 
-## Working with prd.md (Multi-Feature Projects)
+Feature specifications define intended scope. When work is implemented, update the owning project context, progress and session summary. Record an architecture decision when the implementation introduces a significant technical choice.
 
-If using `prd.md` as your main PRD, treat it as a **living document** that grows with your product.
-
-### When adding a new feature to prd.md:
-
-1. **Add to "Features" section**
-   - Add new feature with status "Planned"
-   - Include priority (P0/P1/P2)
-   - Brief description and key requirements
-
-2. **Update "Functional Requirements"**
-   - Add specific requirements for the new feature
-   - Mark priority level (Must Have / Should Have / Nice to Have)
-
-3. **Update "Implementation Plan"**
-   - Add new phases or tasks for the feature
-   - Update deliverables and testing strategy
-
-4. **Update "Timeline and Milestones"**
-   - Add milestone dates for the new feature
-
-5. **Add to "Change Log"**
-   - Document when the feature was added and by whom
-
-### As features progress:
-- Update feature status: Planned → In Progress → Completed
-- Keep requirements and implementation details current
-- Mark acceptance criteria as completed
-
-**The goal:** `prd.md` reflects the **current and planned state** of your entire product in one document.
-
----
-
-## Relationship to Other Documentation
-
-**Feature specs define WHAT to build.**
-
-Once implemented, update:
-- **docs/project_context.md** – Add feature to "What is implemented"
-- **docs/progress.md** – Mark as completed
-- **docs/architecture_decisions.md** – Record any architectural decisions made during implementation
-- **session_summary.md** – Document implementation decisions and trade-offs
-
-Feature specs are living documents during active development, then become historical records after implementation.
+Do not use a specification to claim behavior that has not been implemented and validated.

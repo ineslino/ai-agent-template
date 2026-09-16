@@ -1,39 +1,36 @@
 # Setup
 
-This file should contain environment setup and local development instructions once a project is bootstrapped from this template.
+This repository is a documentation and instruction template. It contains no application source, dependency manifest, runtime or universal install command.
 
-## Template Usage
+## Using the template
 
-This is a **template repository**. For template usage instructions, see [README.md](../README.md).
+See [README.md](../README.md) for the bootstrap workflow.
 
-## When Bootstrapping a Real Project
-
-Replace this file with:
+When creating a real project from this template, replace this file with:
 
 ### Prerequisites
-- Required tools and versions
-- System dependencies
-- Access requirements
+
+- required tools and versions;
+- system dependencies;
+- access requirements.
 
 ### Installation
-1. Clone/fork instructions
-2. Dependency installation steps
-3. Environment configuration
 
-### Local Development
-- How to run the development server
-- How to run tests
-- How to build for production
+- clone or fork instructions;
+- dependency installation;
+- environment configuration.
 
-### Common Commands
-```bash
-# List frequently used commands
-```
+### Development and validation
+
+- local development command;
+- unit, integration and end-to-end tests;
+- production build or packaging;
+- expected validation results.
 
 ### Troubleshooting
-- Common setup issues and solutions
-- Where to get help
 
----
+- common failures and diagnostics;
+- recovery steps;
+- support or escalation path.
 
-**Note:** This placeholder should be replaced with actual setup instructions when starting a real project.
+Do not present this placeholder as evidence that a derived project is runnable.

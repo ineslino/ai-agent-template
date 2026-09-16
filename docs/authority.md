@@ -1,148 +1,74 @@
-# Authority, Precedence, and Documentation Governance
+# Authority, Precedence and Documentation Governance
 
-This document defines how instructions, documentation, and decisions are prioritized and structured.
-Its purpose is to eliminate ambiguity, prevent conflicts, and ensure consistent interpretation by humans and agents.
+This document defines how repository instructions, documentation and implementation evidence are interpreted. It governs the template's documentation model and does not override higher-level instructions or the explicit task.
 
-This file is authoritative for governance and precedence, but does not override AGENTS.md behavioral rules.
+See also:
 
-**See also:**
-- [documentation_structure.md](documentation_structure.md) - What each file contains
-- [file_creation_guide.md](file_creation_guide.md) - When to create each file type
-- [README.md](../README.md) - Quick reference precedence summary
+- [documentation_structure.md](documentation_structure.md) for the file map;
+- [file_creation_guide.md](file_creation_guide.md) for creation rules;
+- [README.md](../README.md) for the quick reference.
 
----
+## 1. Precedence within the repository
 
-## 1. Instruction and Source Precedence
+When repository sources conflict, use this order:
 
-When instructions, documentation, or information conflict, follow this order strictly:
+1. **`AGENTS.md`**
+   Defines agent behavior, reasoning, safety, execution limits and verification expectations.
 
-1. **AGENTS.md**
-   - Defines agent behavior, output structure, reasoning style, and communication rules.
-   - Supreme authority for how work is performed.
-   - Universal across all AI providers.
+2. **`AI_INSTRUCTIONS.md`**
+   Defines session start, execution, verification and session end protocol.
 
-2. **AI_INSTRUCTIONS.md**
-   - Session protocol, continuity rules, and documentation-first workflow.
-   - Defines how to start sessions, reconstruct context, and maintain traceability.
-   - Universal across all AI providers.
+3. **Provider-specific wrappers**
+   `CLAUDE.md`, `.cursorrules` and `.github/copilot-instructions.md` may add provider integration. They must not override universal rules.
 
-3. **Provider-specific files** (CLAUDE.md, .cursorrules, .github/copilot-instructions.md)
-   - Thin wrappers that reference AGENTS.md and AI_INSTRUCTIONS.md
-   - Add only provider-specific context (features, commands, workflows)
-   - Never override rules from AGENTS.md or AI_INSTRUCTIONS.md
-
-4. **Feature specifications and PRDs**
-   - Most recent approved versions take precedence.
-   - Includes documents under `docs/feature_specs/`.
+4. **Approved feature specifications**
+   Define requirements, scope and acceptance criteria. The most recent approved version applies.
 
 5. **`docs/project_context.md`**
-   - Canonical description of the system, scope, architecture, and implemented behavior.
-   - Represents the single source of truth for "what the system is."
+   Defines the stable purpose, scope, architecture summary and current project reality.
 
 6. **`docs/architecture_decisions.md`**
-   - Records why significant architectural choices were made.
-   - Historical and explanatory, not speculative.
+   Records why significant decisions were made. It is historical and explanatory, not a source of unapproved scope.
 
-7. **Execution state documents**
-   - `docs/progress.md`
-   - `session_summary.md`
-   - Describe current and recent work state, blockers, and next actions.
+7. **Execution state**
+   `docs/progress.md` and `session_summary.md` describe current work, blockers and next actions.
 
-8. **All other documentation**
-   - Includes exploratory, historical, or supplementary material.
-   - Never overrides higher-priority sources.
+8. **Other documentation**
+   Supplementary, exploratory or historical information that cannot override the sources above.
 
-If two sources at the same level conflict, prefer:
-- The most recent update
-- The one closest to executable code or runtime behavior
+If two sources at the same level conflict, prefer the newer source and the one closer to executable behavior. Record the correction in the document that owns the information.
 
----
+## 2. Documentation roles
 
-## 2. Documentation Roles and Intent
+Each document has one primary responsibility:
 
-Each document type has a distinct responsibility.
-Documents must not duplicate responsibilities.
+- **Behavior:** `AGENTS.md`
+- **Session protocol:** `AI_INSTRUCTIONS.md`
+- **Template and project identity:** `README.md` and `docs/project_context.md`
+- **Requirements:** `docs/feature_specs/`
+- **Technical history:** `docs/architecture_decisions.md`
+- **Active state:** `docs/progress.md` and `session_summary.md`
+- **Onboarding and operation:** `docs/setup.md`
+- **Exploration:** `docs/future_notes.md`
 
-### Behavioral Rules
-- **AGENTS.md**
-  - How agents think, communicate, and decide
-  - Assumption handling, confidence signaling, failure-first reasoning
-  - Session continuity expectations
+Do not duplicate the same rule or fact across several files. If information becomes authoritative, move it to the correct owner. If it becomes obsolete, remove it instead of allowing it to drift.
 
-### System Truth
-- **`docs/project_context.md`**
-  - Project summary and goals
-  - Implemented scope vs non-implemented scope
-  - Tech stack and architecture overview
-  - Non-negotiable project rules
-  - Data model overview and common patterns
+## 3. Documentation and implementation
 
-### Architectural History
-- **`docs/architecture_decisions.md`**
-  - Significant architectural decisions (ADRs)
-  - Context, decision, rationale, consequences
-  - Immutable once recorded, except for corrections
+Documentation describes intent, scope and understanding. Executable code, configuration and tests define or evidence observed behavior.
 
-### Active Execution State
-- **`docs/progress.md`**
-  - Current focus or sprint
-  - Recently completed work
-  - In-progress tasks and blockers
-  - Next immediate actions
+When documentation and implementation disagree:
 
-- **`session_summary.md`**
-  - Snapshot of the last working session
-  - Decisions made and rationale
-  - Exact steps required to resume work immediately
+1. report the mismatch;
+2. verify the behavior with the smallest relevant check;
+3. update the owning documentation or obtain a scope decision;
+4. do not claim that the intended behavior is implemented without evidence.
 
-### Operational Onboarding
-- **`docs/setup.md`**
-  - Local development setup
-  - Environment configuration
-  - Runtime and testing instructions
-  - No design intent or future planning
+## 4. Adding or modifying documentation
 
-### Detailed Specifications
-- **`docs/feature_specs/`**
-  - PRDs and detailed feature documentation
-  - Updated as scope or acceptance criteria evolve
-  - Must align with implemented code or explicitly state gaps
+- Update an existing document before creating a new one.
+- Create a new document only when it adds material value or owns a distinct responsibility.
+- Do not put provider-specific instructions in universal files.
+- Do not place credentials, personal data, machine-specific paths or organization-specific rules in the reusable template.
 
-### Exploratory or Non-Binding Content
-- Optional documents such as future ideas or hypotheses
-- Must be clearly labeled as non-authoritative
-- Never assumed implemented unless reflected in code or higher-priority docs
-
----
-
-## 3. Rules for Adding or Modifying Documentation
-
-- Do not introduce new document types without clear justification.
-- Do not duplicate content across files.
-- Update the document that owns the responsibility, not a convenient one.
-- If information becomes authoritative, move it to the correct higher-priority document.
-- If information becomes obsolete, remove it rather than letting it drift.
-
----
-
-## 4. Relationship to Code
-
-When documentation conflicts with code:
-- **Code wins**
-- Documentation must be updated to reflect reality
-
-Documentation describes intent and understanding.
-Code defines actual behavior.
-
----
-
-## 5. Goal of This Structure
-
-This structure exists to ensure that:
-- Agents can reason consistently across sessions
-- Humans can resume work without re-explaining context
-- Decisions are traceable
-- Authority is unambiguous
-- Drift is minimized over time
-
-If something feels unclear, the structure is failing and should be corrected.
+The structure succeeds when a new contributor or agent can understand what exists, what is in progress, what changed and how to verify it without relying on conversation history.
