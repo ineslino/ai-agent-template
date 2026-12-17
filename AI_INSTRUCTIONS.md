@@ -95,6 +95,13 @@ Um build, health check, página acessível ou teste de configuração não prova
 
 Se uma validação real não puder ser executada, marca-a como `N/A`, explica o impedimento e entrega o resultado como parcialmente validado ou por resolver. Não relaxes validações para fabricar sucesso.
 
+## Commits e pull requests
+
+- Segue primeiro as convenções do repositório. Se não existirem, usa Conventional Commits para mensagens de commit, no idioma habitual do projecto.
+- Escreve um assunto curto e fiel ao diff. Separa alterações sem relação quando isso facilitar a revisão ou a reversão. Acrescenta corpo quando o motivo, a compatibilidade ou a migração precisarem de contexto.
+- Num PR, descreve o problema, o que muda e a validação executada para quem não acompanhou o trabalho. Menciona impacto, compatibilidade e rollback só quando forem relevantes.
+- Antes de publicar um PR autorizado, confirma o destino e revê o título e a descrição face ao diff completo. Depois, relê o PR para verificar o resultado. Não apresentes checks ou integração por executar como concluídos.
+
 ## Documentação e continuidade
 
 Actualiza o documento que é dono da informação:

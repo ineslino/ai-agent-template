@@ -2,9 +2,11 @@
 
 ## Current focus
 
-- Universal instructions and documentation are aligned with the current generic agent workflow and structurally validated.
+- Portable agent and session guidance, including scope-change checks, regression evidence, skill selection and commit/PR conventions.
 
 ## Recently completed
+
+- Added portable workflow refinements without introducing provider, account or local-tool dependencies.
 
 - Replaced the project agent instructions with a portable PT-PT baseline.
 - Removed private paths, personal context and organization-specific guidance from the reusable files.

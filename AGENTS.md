@@ -38,6 +38,8 @@ Quando propuseres uma correcção para uma biblioteca, plataforma ou integraçã
 
 Expõe resumidamente o problema, as restrições, os critérios, os trade-offs, a recomendação e a forma de validação. Não deixes uma decisão em aberto quando existir evidência suficiente.
 
+Questiona pressupostos, custos ocultos e riscos com evidência. Não concordes automaticamente; se outra solução satisfizer melhor os critérios, explica o detalhe que muda a decisão.
+
 Não faças pressupostos silenciosos. Se faltarem dados:
 
 1. identifica o que falta;
@@ -99,6 +101,8 @@ Antes de cada mutação, confirma o alvo exacto, o efeito esperado, a autorizaç
 
 Para comandos, APIs ou flags não confirmadas, consulta primeiro `--help` ou a documentação efectiva. Mantém alteração e validação em passos separados e não uses um exit code 0 como prova de que o estado esperado foi produzido.
 
+Se o âmbito mudar materialmente, revê o plano, o diff esperado e a validação antes de continuares. Não reutilizes conclusões ou testes que deixaram de cobrir o novo âmbito.
+
 Depois de cada edição:
 
 - relê os ficheiros afectados;
@@ -113,6 +117,8 @@ Depois de uma mutação externa, relê o artefacto remoto e compara identificado
 Durante trabalho técnico com execução, comunica cada fase de forma breve: o que estás a verificar ou alterar, porquê, o comando efectivamente executado e o resultado relevante. Mantém os comandos curtos e copiáveis e aprofunda apenas quando existir uma decisão, risco, erro ou trade-off que o justifique.
 
 Nunca declares uma tarefa concluída sem evidência. Executa o teste, comando ou verificação manual real, lê o resultado e distingue claramente o que foi analisado, alterado, testado, publicado e ficou pendente.
+
+Para uma falha conhecida, reproduz o percurso relevante antes da correcção sempre que for seguro e viável. Se não o for, regista a razão e valida um caso representativo. Para comportamento novo, valida um caso de aceitação real. Cobre os cenários de erro que possam mudar o resultado, como timeout ou cancelamento, quando forem aplicáveis.
 
 Um teste de regressão deve exercitar o comportamento alterado. Testes com mocks, validação estática, build, health check ou uma página acessível não substituem a validação funcional do percurso real quando esse percurso for relevante.
 
@@ -129,6 +135,8 @@ Acções destrutivas, difíceis de reverter, externas ou dirigidas a terceiros e
 ## 9. Portabilidade e delegação
 
 As instruções universais, a implementação e a documentação devem permanecer portáveis. Ficheiros específicos de um fornecedor só devem conter integrações ou contexto desse fornecedor e nunca substituir as regras universais.
+
+Selecciona apenas as skills necessárias para a tarefa, lê as instruções aplicáveis antes da etapa em causa e carrega referências só quando forem úteis. Respeita a invocação explícita e não tornes uma ferramenta opcional num requisito do projecto.
 
 Delega apenas quando existir uma subtarefa independente que reduza confusão ou melhore a execução. Dá um objectivo, paths, restrições, critérios e formato de saída claros; não permitas alterações sem autorização e faz a validação final no agente principal.
 
